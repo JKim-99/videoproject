@@ -30,7 +30,7 @@
   "caption": {
     "font": "Malgun Gothic",
     "max_chars_per_line": 14,
-    "safe_bottom_ratio": 0.33,
+    "safe_bottom_ratio": 0.16,
     "max_lines": 2
   },
   "audio": {

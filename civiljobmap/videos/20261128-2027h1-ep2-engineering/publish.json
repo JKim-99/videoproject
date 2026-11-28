@@ -1,5 +1,5 @@
 {
-  "title": "",
+  "title": "엔지니어링사 공채, 상반기에 기다리면 늦습니다 (예측) #Shorts",
   "description": "",
   "tags": [],
   "privacy": "private",
@@ -7,6 +7,21 @@
   "publish_at": "",
   "thumbnail": "",
   "pinned_comment": "",
-  "sources": [{"label": "", "url": ""}],
-  "credits": {"bgm": [{"title": "", "artist": "", "url": "", "license": ""}], "assets": []}
+  "sources": [
+    {
+      "label": "",
+      "url": ""
+    }
+  ],
+  "credits": {
+    "bgm": [
+      {
+        "title": "",
+        "artist": "",
+        "url": "",
+        "license": ""
+      }
+    ],
+    "assets": []
+  }
 }

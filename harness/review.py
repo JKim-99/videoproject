@@ -8,7 +8,7 @@
 
 여기 보이는 'TTS 읽기'와 '자막'이 tts.py가 실제로 쓰는 값과 같다(common.tts_text / common.caption_chunks 공용).
 """
-import sys
+import re, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from common import load, series_dir, nchars, tts_text, caption_chunks, EST_CPS
@@ -31,41 +31,67 @@ def read_sources(path):
     return rows
 
 
-def frame(scene, cfg, as_of, W=1080, H=1920):
-    """장면 하나의 구도 목업 (밝은 테마)."""
+def frame(scene, cfg, as_of, idx=None, total=None, W=1080, H=1920):
+    """장면 하나의 구도 목업 (에디토리얼형: 큰 번호·타임라인·캡처 자리·어학/자격 줄)."""
     b = cfg["brand"]
-    bg, card, text = hexrgb(b.get("bg", "#F4F6FA")), hexrgb(b.get("card", "#FFFFFF")), hexrgb(b.get("text", b["navy"]))
+    bg, navy = hexrgb(b.get("bg", "#F4F1EA")), hexrgb(b.get("navy", "#102542"))
     sub, orange, white = hexrgb(b.get("subtext", "#5B6B82")), hexrgb(b["orange"]), hexrgb(b["white"])
     img = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(img)
-    safe_top = int(H * (1 - cfg["caption"]["safe_bottom_ratio"]))
-    # 상단 고정: 예측 배지 + 정보 기준일
-    d.rounded_rectangle([50, 70, 230, 140], radius=35, fill=orange)
-    d.text((140, 105), cfg["rules"]["forecast_label"], font=ImageFont.truetype(FONT_B, 40), fill=white, anchor="mm")
-    d.text((W - 50, 105), f"{cfg['rules']['as_of_label']} {as_of}", font=ImageFont.truetype(FONT_R, 34), fill=sub, anchor="rm")
-    d.text((W / 2, 205), scene["id"].upper(), font=ImageFont.truetype(FONT_B, 32), fill=orange, anchor="mm")
-    lines = [x for x in (scene.get("onscreen_text") or "").split("\n")]
-    # 카드
-    top, bottom = 260, safe_top - 290
-    d.rounded_rectangle([60, top + 8, W - 60, bottom + 8], radius=40, fill=tuple(max(0, v - 18) for v in bg))
-    d.rounded_rectangle([60, top, W - 60, bottom], radius=40, fill=card)
-    y = top + 60
-    if lines and lines[0]:
-        f_t = ImageFont.truetype(FONT_B, 84 if len(lines[0]) <= 9 else 66)
-        d.text((W / 2, y), lines[0], font=f_t, fill=text, anchor="ma"); y += 140
-        d.line([140, y - 30, W - 140, y - 30], fill=(225, 230, 238), width=3)
+    UI = int(H * (1 - cfg["caption"]["safe_bottom_ratio"]))
+    Fb = lambda n: ImageFont.truetype(FONT_B, n); Fr = lambda n: ImageFont.truetype(FONT_R, n)
+    d.text((60, 52), cfg.get("channel", ""), font=Fb(30), fill=navy)
+    d.text((W - 60, 52), f"2027 상반기 공채 {cfg['rules']['forecast_label']} · {cfg['rules']['as_of_label']} {as_of}", font=Fr(26), fill=sub, anchor="ra")
+    d.line((60, 105, W - 60, 105), fill=navy, width=3)
+    lines = [x for x in (scene.get("onscreen_text") or "").split("\n") if x]
+    kv = {}; rows = []; extra = []
     for ln in lines[1:]:
-        hi = "예상" in ln or "2027" in ln
-        f_b = ImageFont.truetype(FONT_B if hi else FONT_R, 50 if len(ln) <= 18 else 40)
-        bb = d.textbbox((W / 2, y), ln, font=f_b, anchor="ma")
-        if hi: d.rounded_rectangle([bb[0] - 30, bb[1] - 18, bb[2] + 30, bb[3] + 18], radius=22, fill=orange)
-        d.text((W / 2, y), ln, font=f_b, fill=white if hi else text, anchor="ma"); y += 120
-    # 자막 영역
-    d.rounded_rectangle([90, safe_top - 240, W - 90, safe_top - 50], radius=24, fill=(16, 37, 66))
-    d.text((W / 2, safe_top - 145), "자막 (14자 × 2줄)", font=ImageFont.truetype(FONT_B, 40), fill=white, anchor="mm")
-    # 하단 33% UI 금지 영역
-    ov = Image.new("RGBA", (W, H - safe_top), (255, 80, 80, 60)); img.paste(ov, (0, safe_top), ov)
-    d.text((W / 2, safe_top + (H - safe_top) / 2), "YouTube UI 영역 (배치 금지)", font=ImageFont.truetype(FONT_R, 40),
-           fill=(200, 60, 60), anchor="mm")
+        m = re.match(r"^(접수|공고|1차 접수|2027 예상|어학|자격): (.*)$", ln)
+        if m and m.group(1) in ("접수", "공고", "1차 접수"): kv["tl"] = m.group(2)
+        elif m and m.group(1) == "2027 예상": kv["pred"] = m.group(2)
+        elif m: rows.append((m.group(1), m.group(2)))
+        else: extra.append(ln)
+    title = lines[0] if lines else scene["id"]
+    is_item = scene["id"].startswith("item")
+    if not is_item: extra = []
+    y = 125
+    if is_item and idx:
+        d.text((60, y), f"{idx:02d}", font=Fb(170), fill=navy); d.text((300, y + 95), f"/ {total:02d}", font=Fb(50), fill=sub); y += 235
+        d.text((60, y), title, font=Fb(110 if len(title) <= 8 else 78), fill=navy); y += 190
+    else:
+        y = 330
+        for t in lines:
+            fs = 104 if len(t) <= 9 else 80
+            while d.textlength(t, font=Fb(fs)) > W - 120: fs -= 4
+            d.text((60, y), t, font=Fb(fs), fill=navy); tw_ = int(d.textlength(t, font=Fb(fs))); y += int(fs * 1.45)
+        d.rectangle((60, y, 60 + tw_, y + 16), fill=orange)
+        y += 200
+    if "tl" in kv:
+        d.text((60, y), "최근 3년 공고 시기", font=Fb(34), fill=sub); ty = y + 130
+        d.line((60, ty + 40, W - 60, ty + 40), fill=navy, width=3)
+        pts = [p.strip() for p in kv["tl"].split("·")]; n = len(pts) + (1 if "pred" in kv else 0); step = (W - 120) / n
+        for i, p in enumerate(pts):
+            m = re.match(r"^(\d\d)\.(.*)$", p); yr, mo = (f"20{m.group(1)}", m.group(2)) if m else ("", p); x = 60 + step * (i + .5)
+            d.ellipse((x - 14, ty + 26, x + 14, ty + 54), fill=navy); d.text((x, ty - 30), mo, font=Fb(60), fill=navy, anchor="mm"); d.text((x, ty + 100), yr, font=Fr(30), fill=sub, anchor="mm")
+        if "pred" in kv:
+            x = 60 + step * (n - .5); mo = kv["pred"].split("(")[0].strip()
+            d.line((60 + step * (n - 1.5), ty + 40, x - 22, ty + 40), fill=orange, width=3); d.ellipse((x - 22, ty + 18, x + 22, ty + 62), outline=orange, width=6, fill=bg)
+            d.text((x, ty - 30), mo, font=Fb(56), fill=orange, anchor="mm"); d.text((x, ty + 100), "2027 예측", font=Fb(30), fill=orange, anchor="mm")
+        y = ty + 190
+    if scene.get("shot") or (is_item and scene.get("source")):
+        d.rounded_rectangle((45, y, W - 45, y + 90), 6, fill=white, outline=(207, 201, 188), width=2)
+        d.text((W / 2, y + 45), "공고 화면 캡처 (제작 시 삽입)", font=Fr(30), fill=sub, anchor="mm")
+        d.text((60, y + 104), "출처: 공식 채용 공고문", font=Fr(26), fill=sub); y += 160
+    for ex in extra:
+        d.text((60, y), ex, font=Fb(46), fill=navy); y += 80
+    if rows:
+        d.line((60, y - 10, W - 60, y - 10), fill=(207, 201, 188), width=2); y += 20
+        for k, v in rows:
+            d.text((60, y + 6), k, font=Fb(36), fill=sub); d.text((210, y), v, font=Fb(46 if len(v) <= 16 else 38), fill=navy); y += 80
+    cap_top = UI - 190
+    d.rounded_rectangle((60, cap_top, W - 60, UI - 50), 24, fill=navy)
+    d.text((W / 2, (cap_top + UI - 50) / 2), "자막 (14자 × 2줄)", font=Fb(40), fill=white, anchor="mm")
+    ov = Image.new("RGBA", (W, H - UI), (255, 80, 80, 60)); img.paste(ov, (0, UI), ov)
+    d.text((W / 2, UI + (H - UI) / 2), f"YouTube UI 영역 ({int(cfg['caption']['safe_bottom_ratio'] * 100)}%)", font=Fr(34), fill=(200, 60, 60), anchor="mm")
     return img
 
 
@@ -84,9 +110,10 @@ def main(ep):
     rows_n = (len(scenes) + cols - 1) // cols
     sheet = Image.new("RGB", (cols * (tw + 20) + 20, rows_n * (th + 60) + 20), (255, 255, 255))
     ds = ImageDraw.Draw(sheet); f_cap = ImageFont.truetype(FONT_B, 22)
+    items = [s["id"] for s in scenes if s["id"].startswith("item")]; n_items = len(items); item_no = {k: i + 1 for i, k in enumerate(items)}
     for i, s in enumerate(scenes):
         x, y = 20 + (i % cols) * (tw + 20), 20 + (i // cols) * (th + 60)
-        sheet.paste(frame(s, cfg, script.get("as_of", "")).resize((tw, th)), (x, y))
+        sheet.paste(frame(s, cfg, script.get("as_of", ""), item_no.get(s["id"]), n_items).resize((tw, th)), (x, y))
         ds.rectangle([x, y, x + tw - 1, y + th - 1], outline=(210, 215, 225))
         ds.text((x, y + th + 10), f"{i + 1}. {s['id']}  ≈{nchars(s.get('tts') or s['narration']) / EST_CPS:.1f}s", font=f_cap, fill=(30, 40, 60))
     sheet.save(out / "storyboard.png")
