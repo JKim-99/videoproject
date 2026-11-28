@@ -1,5 +1,7 @@
 # videoproject 하네스 (유튜브 시리즈 제작)
 
+> 상세 규격: `harness/FORMAT.md`를 먼저 읽을 것.
+
 구조: `harness/`(공용 스크립트) + `<series>/`(채널·시리즈별 설정과 지시서) + `<series>/videos/<날짜-slug>/`(편별 산출물).
 
 ## 규칙
