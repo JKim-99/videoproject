@@ -1,0 +1,37 @@
+{
+  "title": "엔지니어링사 공채, 상반기에 기다리면 늦습니다",
+  "as_of": "2026.11",
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "basis",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "item1",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": "",
+      "source": ""
+    },
+    {
+      "id": "todo",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "cta",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    }
+  ]
+}

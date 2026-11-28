@@ -2,11 +2,41 @@
   "channel": "토목취업지도",
   "handle": "@civiljobmap",
   "language": "ko",
-  "format": {"type": "shorts", "width": 1080, "height": 1920, "fps": 30, "min_sec": 45, "max_sec": 90},
-  "voice": {"name": "ko-KR-SunHiNeural", "rate": "+12%", "pitch": "+0Hz", "scene_gap_sec": 0.25},
-  "brand": {"navy": "#102542", "orange": "#FF7A1A", "white": "#FFFFFF", "font": "Malgun Gothic Bold"},
-  "caption": {"font": "Malgun Gothic", "max_chars_per_line": 14, "safe_bottom_ratio": 0.33},
-  "audio": {"lufs": -14, "bgm_duck_db": -18},
+  "format": {
+    "type": "shorts",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_sec": 45,
+    "max_sec": 90
+  },
+  "voice": {
+    "name": "ko-KR-SunHiNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "scene_gap_sec": 0.25
+  },
+  "brand": {
+    "theme": "light",
+    "bg": "#F4F6FA",
+    "card": "#FFFFFF",
+    "text": "#102542",
+    "subtext": "#5B6B82",
+    "navy": "#102542",
+    "orange": "#FF7A1A",
+    "white": "#FFFFFF",
+    "font": "Malgun Gothic Bold"
+  },
+  "caption": {
+    "font": "Malgun Gothic",
+    "max_chars_per_line": 14,
+    "safe_bottom_ratio": 0.33,
+    "max_lines": 2
+  },
+  "audio": {
+    "lufs": -14,
+    "bgm_duck_db": -18
+  },
   "rules": {
     "chars_per_sec_max": 7.5,
     "require_as_of": true,
@@ -14,5 +44,14 @@
     "as_of_label": "정보 기준일",
     "forecast_label": "예측"
   },
-  "publish": {"privacy": "private", "category": "교육", "tags": ["토목", "토목취업", "공채", "건설취업"]}
+  "publish": {
+    "privacy": "private",
+    "category": "교육",
+    "tags": [
+      "토목",
+      "토목취업",
+      "공채",
+      "건설취업"
+    ]
+  }
 }

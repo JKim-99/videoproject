@@ -1,0 +1,75 @@
+{
+ "total": 85.89,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "duration": 3.552,
+   "audio": "scene_hook.mp3",
+   "chars_per_sec": 4.5
+  },
+  {
+   "id": "basis",
+   "start": 3.802,
+   "duration": 4.296,
+   "audio": "scene_basis.mp3",
+   "chars_per_sec": 4.66
+  },
+  {
+   "id": "item1",
+   "start": 8.348,
+   "duration": 9.504,
+   "audio": "scene_item1.mp3",
+   "chars_per_sec": 5.47
+  },
+  {
+   "id": "item2",
+   "start": 18.102,
+   "duration": 10.92,
+   "audio": "scene_item2.mp3",
+   "chars_per_sec": 4.85
+  },
+  {
+   "id": "item3",
+   "start": 29.272,
+   "duration": 11.808,
+   "audio": "scene_item3.mp3",
+   "chars_per_sec": 5.08
+  },
+  {
+   "id": "item4",
+   "start": 41.33,
+   "duration": 11.976,
+   "audio": "scene_item4.mp3",
+   "chars_per_sec": 4.84
+  },
+  {
+   "id": "item5",
+   "start": 53.556,
+   "duration": 11.16,
+   "audio": "scene_item5.mp3",
+   "chars_per_sec": 5.2
+  },
+  {
+   "id": "item6",
+   "start": 64.966,
+   "duration": 8.808,
+   "audio": "scene_item6.mp3",
+   "chars_per_sec": 5.34
+  },
+  {
+   "id": "todo",
+   "start": 74.024,
+   "duration": 6.216,
+   "audio": "scene_todo.mp3",
+   "chars_per_sec": 4.99
+  },
+  {
+   "id": "cta",
+   "start": 80.49,
+   "duration": 5.4,
+   "audio": "scene_cta.mp3",
+   "chars_per_sec": 4.81
+  }
+ ]
+}

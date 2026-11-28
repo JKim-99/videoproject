@@ -1,0 +1,13 @@
+{
+  "id": "20261128-2027h1-ep1-public",
+  "series": "civiljobmap",
+  "group": "2027h1-recruit-forecast",
+  "title": "2027 상반기 토목 공기업 공채, 언제 뜰까? (예측)",
+  "as_of": "2026.11",
+  "sources_file": "research/sources.md",
+  "status": "uploaded",
+  "approved": {
+    "script_hash": "9ef69e01a9d509df",
+    "at": "2026-11-28T15:15:19"
+  }
+}

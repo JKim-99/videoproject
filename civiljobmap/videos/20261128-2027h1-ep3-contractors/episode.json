@@ -1,0 +1,9 @@
+{
+  "id": "20261128-2027h1-ep3-contractors",
+  "series": "civiljobmap",
+  "group": "2027h1-recruit-forecast",
+  "title": "2027 상반기 시공사 공채 시기 예측 (도급순위 TOP10)",
+  "as_of": "2026.11",
+  "sources_file": "research/sources.md",
+  "status": "research"
+}

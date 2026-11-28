@@ -1,0 +1,37 @@
+{
+  "title": "2027 상반기 시공사 공채 시기 예측 (도급순위 TOP10)",
+  "as_of": "2026.11",
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "basis",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "item1",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": "",
+      "source": ""
+    },
+    {
+      "id": "todo",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "cta",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    }
+  ]
+}

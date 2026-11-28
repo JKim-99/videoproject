@@ -1,0 +1,37 @@
+{
+  "title": "한 장으로 보는 2027 상반기 토목 공채 캘린더",
+  "as_of": "2026.11",
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "basis",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "item1",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": "",
+      "source": ""
+    },
+    {
+      "id": "todo",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    },
+    {
+      "id": "cta",
+      "narration": "",
+      "visual": "",
+      "onscreen_text": ""
+    }
+  ]
+}
