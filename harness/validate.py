@@ -60,7 +60,7 @@ def main(ep):
             elif sources is not None:
                 for key in [x.strip() for x in src.split(",")]:
                     if key not in sources: errs.append(f"[{s['id']}] source '{key}'가 sources.md 항목에 없음")
-                    elif sources[key] != "원문 확인": warns.append(f"[{s['id']}] '{key}' 검증 상태: {sources[key] or '미기재'} (원문 확인 전)")
+                    elif sources[key] not in ("원문 확인", "교차 확인"): warns.append(f"[{s['id']}] '{key}' 검증 상태: {sources[key] or '미기재'} (교차 확인 전)")
         if s["id"] == "hook" and nchars(n) / EST_CPS > 3.5:
             warns.append(f"[hook] 예상 {nchars(n) / EST_CPS:.1f}s (권장 3초 이내)")
     est += gap * max(len(scenes) - 1, 0)

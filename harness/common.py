@@ -97,3 +97,33 @@ def caption_chunks(scene, cap):
 def script_hash(script):
     import hashlib
     return hashlib.sha256(json.dumps(script, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+# ---- 썸네일 글자 (publish.json.thumbnail_text <-> review.md 블록) ----
+def default_thumb(script):
+    """publish.json에 thumbnail_text가 없을 때: hook 화면 텍스트 앞 2줄을 큰 글자로."""
+    hook = next((s for s in script["scenes"] if s["id"] == "hook"), script["scenes"][0])
+    ls = [x for x in (hook.get("onscreen_text") or "").split("\n") if x][:2]
+    return {"badge": "예측", "corner": "2027 상반기", "lines": [{"text": t, "size": 200} for t in ls], "sub": []}
+
+
+def thumb_to_md(t):
+    L = [f"**배지** {t.get('badge', '')}", f"**우측 상단** {t.get('corner', '')}", "",
+         "**큰 글자** (한 줄에 1줄, `글자 | 크기px`, 크기 생략 가능)"]
+    L += [f"- {x['text']} | {x['size']}" for x in t.get("lines", [])]
+    L += ["", "**보조 글자** (큰 글자 아래, 같은 형식)"]
+    L += [f"- {x['text']} | {x['size']}" for x in t.get("sub", [])]
+    return "\n".join(L)
+
+
+def thumb_from_md(body):
+    t = {"badge": "", "corner": "", "lines": [], "sub": []}; cur = None
+    for line in body.split("\n"):
+        if line.startswith("**배지**"): t["badge"] = line[len("**배지**"):].strip(); cur = None
+        elif line.startswith("**우측 상단**"): t["corner"] = line[len("**우측 상단**"):].strip(); cur = None
+        elif line.startswith("**큰 글자**"): cur = "lines"
+        elif line.startswith("**보조 글자**"): cur = "sub"
+        elif cur and line.startswith("- "):
+            txt, _, sz = line[2:].partition("|")
+            t[cur].append({"text": txt.strip(), "size": int(sz.strip()) if sz.strip().isdigit() else (200 if cur == "lines" else 56)})
+    return t
