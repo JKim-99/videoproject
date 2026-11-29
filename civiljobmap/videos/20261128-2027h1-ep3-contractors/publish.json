@@ -1,12 +1,73 @@
 {
-  "title": "",
-  "description": "",
-  "tags": [],
-  "privacy": "private",
+  "title": "2027 상반기 시공사 공채, 3월부터 열릴까? (예측) #Shorts",
+  "description": "시공능력평가 상위 12개사의 최근 3년(2024~2026) 공고 날짜로 예측한 2027 상반기 시공사 신입 공채 접수 시기입니다. 삼성물산·현대건설·GS건설은 3월, 대우건설은 4월 말, 롯데건설은 6월입니다. 나머지 7곳은 상반기 공채를 확인하지 못했습니다.\n정보 기준일 2026.11 · 예측이며 실제 일정·자격은 공식 공고로 확인하세요. 자격은 지난 공고 기준입니다.\n공고 링크는 고정 댓글을 확인하세요.\n#시공사 #건설사 #토목취업 #공채 #건설취업 #Shorts",
+  "tags": [
+    "시공사",
+    "건설사",
+    "토목",
+    "토목취업",
+    "공채",
+    "건설취업",
+    "삼성물산",
+    "현대건설",
+    "GS건설",
+    "2027공채"
+  ],
+  "privacy": "public",
   "category": "교육",
   "publish_at": "",
   "thumbnail": "",
-  "pinned_comment": "",
-  "sources": [{"label": "", "url": ""}],
-  "credits": {"bgm": [{"title": "", "artist": "", "url": "", "license": ""}], "assets": []}
+  "pinned_comment": "📌 시공사 공식 채용 페이지 (정보 기준일 2026.11)\n1) 삼성물산(건설부문): https://www.samsungcareers.com\n2) 현대건설: https://recruit.hdec.co.kr\n3) GS건설: https://gsenc.recruiter.co.kr/career/home\n4) 대우건설: https://recruit.daewooenc.com\n5) 롯데건설(롯데그룹 채용): https://recruit.lotte.co.kr\n6) 현대엔지니어링: https://hec.recruiter.co.kr/career/home\n7) HDC현대산업개발(회사 사이트): https://www.hdc-dvp.com\n8) 포스코이앤씨: https://poscoenc.careerlink.kr\n9) DL이앤씨: https://dlenc.recruiter.co.kr\n10) SK에코플랜트: https://recruit.skecoplant.com/recruit/main.jsp\n11) 계룡건설: https://recruit.krcon.co.kr\n※ 호반건설은 공식 채용 페이지를 확인하지 못했습니다.\n※ 예측은 지난 3년 공고 기준(대우건설·롯데건설은 확인된 연도만)이며, 실제 일정·자격은 반드시 새 공식 공고로 확인하세요.\n🔔 공고가 뜨면 바로 정리해 드립니다.",
+  "sources": [
+    {
+      "label": "삼성물산 건설부문 2026 상반기 공고(링커리어)",
+      "url": "https://linkareer.com/activity/307341"
+    },
+    {
+      "label": "GS건설 2026 상반기 공고(자소설닷컴)",
+      "url": "https://jasoseol.com/recruit/102817"
+    },
+    {
+      "label": "대우건설 2026 상반기 공채(뉴스룸)",
+      "url": "https://m.daewooenc.com/news/news-view?idx=14992"
+    }
+  ],
+  "credits": {
+    "bgm": [
+      {
+        "title": "",
+        "artist": "",
+        "url": "",
+        "license": ""
+      }
+    ],
+    "assets": []
+  },
+  "thumbnail_text": {
+    "badge": "예측",
+    "corner": "2027 상반기",
+    "lines": [
+      {
+        "text": "2027",
+        "size": 200
+      },
+      {
+        "text": "상반기",
+        "size": 200
+      },
+      {
+        "text": "시공사 공채",
+        "size": 200
+      }
+    ],
+    "sub": []
+  },
+  "video": "final/ep3_v4.mp4",
+  "captions": [
+    {
+      "file": "subs/ko.srt",
+      "language": "ko",
+      "name": "한국어"
+    }
+  ]
 }

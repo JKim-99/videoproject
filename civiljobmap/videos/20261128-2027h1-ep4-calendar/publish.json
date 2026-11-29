@@ -1,12 +1,55 @@
 {
-  "title": "",
-  "description": "",
-  "tags": [],
-  "privacy": "private",
+  "title": "2027 상반기 토목 공채 캘린더 한 장 정리 (예측) #Shorts",
+  "description": "공기업·엔지니어링사·시공사의 최근 3년(2024~2026) 공고로 예측한 2027 상반기 토목 공채 접수 시기를 월별로 모았습니다. 12월 말 수자원공사, 2월 코레일, 3월 도로공사·삼성물산·현대건설·GS건설, 4~5월 LH·대우건설·철도공단, 6월 롯데건설입니다. 엔지니어링사는 하반기(8~11월)입니다.\n정보 기준일 2026.11 · 예측이며 실제 일정·자격은 공식 공고로 확인하세요.\n각 편 링크는 고정 댓글을 확인하세요.\n#토목취업 #공채 #캘린더 #공기업 #건설취업 #Shorts",
+  "tags": [
+    "토목",
+    "토목취업",
+    "공채",
+    "공채캘린더",
+    "공기업",
+    "시공사",
+    "엔지니어링",
+    "2027공채",
+    "건설취업"
+  ],
+  "privacy": "public",
   "category": "교육",
   "publish_at": "",
   "thumbnail": "",
-  "pinned_comment": "",
-  "sources": [{"label": "", "url": ""}],
-  "credits": {"bgm": [{"title": "", "artist": "", "url": "", "license": ""}], "assets": []}
+  "pinned_comment": "📌 각 편 보기 (정보 기준일 2026.11)\n1) 공기업: https://youtu.be/0QYgMWZZwP0\n2) 엔지니어링사: https://youtu.be/5JMk5ds1vW0\n3) 시공사: https://youtu.be/ZNTnWl-ReY4\n기관별 공식 채용 링크는 각 편의 고정 댓글에 있습니다. 예측이며 실제 일정은 공식 공고를 확인하세요.",
+  "sources": [],
+  "credits": {
+    "bgm": [
+      {
+        "title": "",
+        "artist": "",
+        "url": "",
+        "license": ""
+      }
+    ],
+    "assets": []
+  },
+  "thumbnail_text": {
+    "badge": "예측",
+    "corner": "2027 상반기",
+    "lines": [
+      {
+        "text": "공채 캘린더",
+        "size": 200
+      },
+      {
+        "text": "한 장 정리",
+        "size": 200
+      }
+    ],
+    "sub": []
+  },
+  "video": "final/ep4.mp4",
+  "captions": [
+    {
+      "file": "subs/ko.srt",
+      "language": "ko",
+      "name": "한국어"
+    }
+  ]
 }

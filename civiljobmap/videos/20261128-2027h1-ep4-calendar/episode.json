@@ -5,5 +5,12 @@
   "title": "한 장으로 보는 2027 상반기 토목 공채 캘린더",
   "as_of": "2026.11",
   "sources_file": "research/sources.md",
-  "status": "research"
+  "status": "uploaded",
+  "approved": {
+    "script_hash": "f041f5a36f6d1dc8",
+    "at": "2026-11-29T13:06:38"
+  },
+  "youtube": "https://youtu.be/Ghjeuix5FDc",
+  "privacy": "public",
+  "pinned_comment_id": "UgwP5H4Yyz7KsAxkcg14AaABAg"
 }

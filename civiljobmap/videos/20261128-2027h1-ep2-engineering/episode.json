@@ -5,5 +5,13 @@
   "title": "엔지니어링사 공채, 상반기에 기다리면 늦습니다",
   "as_of": "2026.11",
   "sources_file": "research/sources.md",
-  "status": "research"
+  "status": "uploaded",
+  "approved": {
+    "script_hash": "2636f2b091489bbe",
+    "at": "2026-11-29T09:49:01"
+  },
+  "youtube": "https://youtu.be/5JMk5ds1vW0",
+  "privacy": "public",
+  "replaced_video": "vRgYF0hCRp8 (deleted 2026-11-29)",
+  "pinned_comment_id": "UgwPlzAgukA7KSi2Bup4AaABAg"
 }
